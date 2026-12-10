@@ -1,0 +1,11 @@
+import Link from 'next/link';
+import { AdminActionButton } from '@/components/admin/AdminActionButton';
+import { getAdminArticles } from '@/lib/admin/data';
+
+export default async function AdminKnowledgePage() {
+  const data = await getAdminArticles(true);
+  return <main className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6"><header className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-wider text-primary">Admin Console</p><h1 className="mt-2 text-3xl font-bold">Knowledge Hub</h1><p className="mt-2 text-sm text-muted-foreground">Create and manage educational articles. Articles are not medical guidelines.</p></div><Link href="/admin/knowledge/new" className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">Add article</Link></header>
+    {data.error ? <p role="alert" className="text-sm text-destructive">{data.error}</p> : null}
+    {data.articles.length ? <div className="grid gap-4 md:grid-cols-2">{data.articles.map((article) => <article key={article.id} className="rounded-2xl border border-border bg-card p-5 shadow-soft"><div className="flex items-center justify-between gap-2"><span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold">{article.category}</span><span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${article.published ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'}`}>{article.published ? 'Published' : 'Draft'}</span></div><h2 className="mt-3 text-lg font-semibold">{article.title}</h2><p className="mt-2 text-sm text-muted-foreground">{article.summary}</p><p className="mt-3 text-xs text-muted-foreground">/{article.slug} · {article.read_time_minutes} min read · Updated {new Date(article.updated_at).toLocaleDateString()}</p><div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-3"><Link href={`/admin/knowledge/${article.id}`} className="rounded-lg border border-border px-3 py-2 text-xs font-semibold hover:bg-muted">Edit</Link><AdminActionButton kind="deleteArticle" fields={{ id: article.id }} label="Delete" destructive confirmation={`Delete “${article.title}” permanently?`} /></div></article>)}</div> : <p className="rounded-2xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">No articles published yet.</p>}
+  </main>;
+}

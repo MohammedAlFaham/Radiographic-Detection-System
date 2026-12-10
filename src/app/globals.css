@@ -1,0 +1,517 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Meetei+Mayek:wght@400;500;600;700&family=Noto+Sans+Odia:wght@400;500;600;700&family=Noto+Sans+Ol+Chiki:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0b1f44;
+  --card: #ffffff;
+  --card-foreground: #0b1f44;
+  --popover: #ffffff;
+  --popover-foreground: #0b1f44;
+  --primary: #1e5eff;
+  --primary-foreground: #ffffff;
+  --secondary: #eaf2ff;
+  --secondary-foreground: #0b1f44;
+  --muted: #f1f5fb;
+  --muted-foreground: #58677f;
+  --accent: #eaf2ff;
+  --accent-foreground: #0b1f44;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --border: #7185a0;
+  --input: #7185a0;
+  --ring: #1e5eff;
+  --surface-subtle: #f7f9fd;
+  --warning-surface: #fff4e5;
+  --warning-foreground: #7a3e00;
+  --admin-sidebar: #0b1f44;
+  --admin-sidebar-foreground: #ffffff;
+  --admin-sidebar-muted: #c7d5ed;
+  --admin-sidebar-border: #6b82a1;
+  --admin-sidebar-hover: #173665;
+  --chart-1: #1e5eff;
+  --chart-2: #168b83;
+  --chart-3: #8065c9;
+  --network-node: #1e5eff;
+  --network-edge: #7185a0;
+  --network-spotlight: rgba(30, 94, 255, 0.14);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-micro: 180ms;
+  --motion-panel: 280ms;
+  --shadow-soft-value: 0 12px 34px rgb(11 31 68 / 0.08);
+  --radius: 1rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0a1530;
+  --foreground: #edf3ff;
+  --card: #101f3d;
+  --card-foreground: #edf3ff;
+  --popover: #101f3d;
+  --popover-foreground: #edf3ff;
+  --primary: #77a0ff;
+  --primary-foreground: #07132b;
+  --secondary: #182b4d;
+  --secondary-foreground: #e6efff;
+  --muted: #152644;
+  --muted-foreground: #a7b7d0;
+  --accent: #182b4d;
+  --accent-foreground: #e6efff;
+  --destructive: #ff8d85;
+  --destructive-foreground: #2a0806;
+  --border: #6b82a1;
+  --input: #6b82a1;
+  --ring: #86aaff;
+  --surface-subtle: #0e1c37;
+  --warning-surface: #382b18;
+  --warning-foreground: #ffd69a;
+  --admin-sidebar: #071126;
+  --admin-sidebar-foreground: #f2f6ff;
+  --admin-sidebar-muted: #aabbd6;
+  --admin-sidebar-border: #6b82a1;
+  --admin-sidebar-hover: #142746;
+  --chart-1: #86aaff;
+  --chart-2: #5fd0c4;
+  --chart-3: #b39aff;
+  --network-node: #86aaff;
+  --network-edge: #6b82a1;
+  --network-spotlight: rgba(134, 170, 255, 0.18);
+  --shadow-soft-value: 0 14px 36px rgb(0 0 0 / 0.24);
+}
+
+@theme inline {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-warning-surface: var(--warning-surface);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-admin-sidebar: var(--admin-sidebar);
+  --color-admin-sidebar-foreground: var(--admin-sidebar-foreground);
+  --color-admin-sidebar-muted: var(--admin-sidebar-muted);
+  --color-admin-sidebar-border: var(--admin-sidebar-border);
+  --color-admin-sidebar-hover: var(--admin-sidebar-hover);
+  --shadow-soft: var(--shadow-soft-value);
+  --radius-xl: var(--radius);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; max-width: 100%; }
+body {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+[data-language="as"], [data-language="bn"] { font-family: "Noto Sans Bengali", "Inter", sans-serif; }
+[data-language="hi"], [data-language="brx"], [data-language="doi"], [data-language="kok"], [data-language="mai"], [data-language="mr"], [data-language="ne"], [data-language="sa"] { font-family: "Noto Sans Devanagari", "Inter", sans-serif; }
+[data-language="gu"] { font-family: "Noto Sans Gujarati", "Inter", sans-serif; }
+[data-language="kn"] { font-family: "Noto Sans Kannada", "Inter", sans-serif; }
+[data-language="ks"], [data-language="sd"], [data-language="ur"] { font-family: "Noto Sans Arabic", "Inter", sans-serif; }
+[data-language="ml"] { font-family: "Noto Sans Malayalam", "Inter", sans-serif; }
+[data-language="mni"] { font-family: "Noto Sans Meetei Mayek", "Inter", sans-serif; }
+[data-language="or"] { font-family: "Noto Sans Odia", "Inter", sans-serif; }
+[data-language="pa"] { font-family: "Noto Sans Gurmukhi", "Inter", sans-serif; }
+[data-language="sat"] { font-family: "Noto Sans Ol Chiki", "Inter", sans-serif; }
+[data-language="ta"] { font-family: "Noto Sans Tamil", "Inter", sans-serif; }
+[data-language="te"] { font-family: "Noto Sans Telugu", "Inter", sans-serif; }
+
+:focus-visible { outline-color: var(--ring); }
+::selection { background: var(--secondary); color: var(--secondary-foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+@keyframes neuroforge-scan {
+  0% { transform: translateY(0); opacity: 0.35; }
+  50% { opacity: 0.95; }
+  100% { transform: translateY(25rem); opacity: 0.35; }
+}
+
+ .neuroforge-scan-line {
+  animation: neuroforge-scan 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neuroforge-scan-line { animation: none !important; }
+}
+
+
+@keyframes neuroforge-report-success {
+  0% { opacity: 0; transform: scale(0.72); }
+  70% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.report-success-mark {
+  animation: neuroforge-report-success 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .report-success-mark { animation: none !important; }
+}
+
+
+/* NeuroForge motion architecture: shared by Public, Portal and Admin. */
+:where(a[href], button, summary, [role="button"], input, select, textarea) {
+  transition-duration: var(--motion-micro) !important;
+  transition-timing-function: var(--ease-out) !important;
+}
+
+:where(a[href], button, summary, [role="button"], input, select, textarea):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+:where(button:not(:disabled), a[href], summary, [role="button"]):active {
+  transform: scale(0.985);
+}
+
+.nf-motion-card {
+  transition-property: transform, border-color, box-shadow;
+  transition-duration: var(--motion-panel) !important;
+  transition-timing-function: var(--ease-out) !important;
+}
+
+.nf-motion-card .transition-transform {
+  transition-duration: var(--motion-micro) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nf-motion-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow-soft-value);
+  }
+}
+
+/* Keyboard focus receives the same card feedback on mouse, keyboard and touch hardware. */
+.nf-motion-card:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-soft-value);
+}
+
+.nf-motion-card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-color: var(--primary);
+}
+
+.nf-motion-card:active {
+  transform: translateY(0) scale(0.995);
+}
+
+/* Explicit scale/focus parity for non-button action links. */
+.nf-hover-scale {
+  min-height: 44px;
+  align-items: center;
+  transition: transform var(--motion-micro) var(--ease-out), box-shadow var(--motion-micro) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nf-hover-scale:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-soft-value);
+  }
+}
+
+.nf-hover-scale:focus-visible {
+  transform: scale(1.03);
+  box-shadow: var(--shadow-soft-value);
+}
+
+.nf-magnetic-cta {
+  min-height: 44px;
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--motion-micro) var(--ease-out), box-shadow var(--motion-micro) var(--ease-out), opacity var(--motion-micro) var(--ease-out);
+  will-change: transform;
+}
+
+.nf-reveal-pending {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--motion-panel) var(--ease-out), transform var(--motion-panel) var(--ease-out);
+  transition-delay: var(--nf-reveal-delay, 0ms);
+}
+
+.nf-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nf-stage-control {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  transition: background-color var(--motion-micro) var(--ease-out), border-color var(--motion-micro) var(--ease-out), transform var(--motion-micro) var(--ease-out);
+}
+
+.nf-stage-control:hover:not(:disabled),
+.nf-stage-control:focus-visible,
+.nf-stage-control[aria-pressed="true"] {
+  border-color: var(--primary);
+}
+
+.nf-stage-control[aria-pressed="true"] {
+  background: var(--secondary);
+}
+
+.nf-stage-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--muted-foreground);
+}
+
+.nf-stage-control[aria-pressed="true"] .nf-stage-dot {
+  background: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.nf-stage-control:disabled,
+.nf-stage-control[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .nf-magnetic-cta {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .nf-motion-card:active {
+    border-color: var(--primary);
+    box-shadow: var(--shadow-soft-value);
+  }
+}
+
+@media (max-width: 768px) {
+  button:not([data-compact]),
+  summary,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  nav a[href],
+  a.nf-touch-target {
+    min-height: 44px;
+  }
+
+  button:not([data-compact]) {
+    min-width: 44px;
+  }
+}
+
+
+
+/* Focus glow is shared by auth, portal forms, filters and admin editors. */
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea, [contenteditable="true"]):focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 22%, transparent);
+}
+
+/* Button feedback is consistent; magnetic motion remains isolated to .nf-magnetic-cta. */
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent), var(--shadow-soft-value);
+  }
+}
+
+/* Keep keyboard focus visually equivalent even on touch-first devices. */
+button:not(:disabled):focus-visible {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--primary) 28%, transparent), var(--shadow-soft-value);
+}
+
+:where(button:not(:disabled), a[href], summary, [role="button"]):active {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+/* Animated underline used by the public, portal and admin navigation links. */
+.nf-nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.nf-nav-link::after {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.35rem;
+  left: 0.75rem;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-micro) var(--ease-out);
+}
+
+.nf-nav-link:hover::after,
+.nf-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Image zoom stays clipped to its rounded frame and never changes layout size. */
+.nf-image-frame {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.nf-image-frame img,
+.nf-image-frame svg,
+.nf-image-frame video {
+  transition: transform var(--motion-panel) var(--ease-out);
+  transform: scale(1);
+}
+
+.nf-image-frame:hover img,
+.nf-image-frame:hover svg,
+.nf-image-frame:hover video,
+.nf-image-frame:focus-within img,
+.nf-image-frame:focus-within svg,
+.nf-image-frame:focus-within video {
+  transform: scale(1.045);
+}
+
+.nf-image-frame:active img,
+.nf-image-frame:active svg,
+.nf-image-frame:active video {
+  transform: scale(1.02);
+}
+
+/* Discussion vote feedback: icon bounce and count pop only after a successful action. */
+@keyframes nf-vote-bounce {
+  0% { transform: scale(1) rotate(0); }
+  38% { transform: scale(1.32) rotate(-8deg); }
+  68% { transform: scale(0.9) rotate(5deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes nf-count-pop {
+  0% { opacity: 0.65; transform: translateY(4px) scale(0.82); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.12); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.nf-vote-control.nf-vote-pulse .nf-vote-icon {
+  animation: nf-vote-bounce 360ms var(--ease-out) both;
+}
+
+.nf-vote-control.nf-vote-pulse .nf-vote-count {
+  display: inline-block;
+  animation: nf-count-pop 320ms var(--ease-out) both;
+}
+
+/* Sliding selection highlight for discussion category chips. */
+.nf-filter-chip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 44px;
+  border-color: var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  transition: color var(--motion-micro) var(--ease-out), border-color var(--motion-micro) var(--ease-out), transform var(--motion-micro) var(--ease-out);
+}
+
+.nf-filter-chip::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--secondary);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-micro) var(--ease-out);
+}
+
+.nf-filter-chip[data-active="true"] {
+  border-color: var(--primary);
+  color: var(--secondary-foreground);
+}
+
+.nf-filter-chip[data-active="true"]::before,
+.nf-filter-chip:hover::before,
+.nf-filter-chip:focus-visible::before {
+  transform: scaleX(1);
+}
+
+@keyframes nf-bell-shake {
+  0%, 100% { transform: rotate(0); }
+  18% { transform: rotate(-12deg); }
+  36% { transform: rotate(10deg); }
+  54% { transform: rotate(-8deg); }
+  72% { transform: rotate(5deg); }
+  88% { transform: rotate(-2deg); }
+}
+
+.nf-bell-shake svg {
+  transform-origin: 50% 12%;
+  animation: nf-bell-shake 620ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-reveal-pending,
+  .nf-reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .nf-motion-card,
+  .nf-motion-card:hover,
+  .nf-motion-card:focus-within,
+  .nf-motion-card:active,
+  .nf-magnetic-cta {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}

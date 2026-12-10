@@ -1,0 +1,30 @@
+import Link from 'next/link';
+import { AdminActionButton } from '@/components/admin/AdminActionButton';
+import { getAdminUsers } from '@/lib/admin/data';
+import { getAvatarImageUrl } from '@/lib/supabase/account';
+
+const filters = ['all', 'unverified', 'verified_doctor', 'verified_nurse', 'suspended', 'admins'];
+const filterLabels: Record<string, string> = { all: 'All users', unverified: 'Verification requests', verified_doctor: 'Verified doctors', verified_nurse: 'Verified nurses', suspended: 'Suspended', admins: 'Administrators' };
+
+export default async function AdminUsersPage({ searchParams }: { searchParams: Promise<{ q?: string; filter?: string; page?: string }> }) {
+  const params = await searchParams;
+  const filter = filters.includes(params.filter ?? 'all') ? params.filter ?? 'all' : 'all';
+  const page = Number.parseInt(params.page ?? '1', 10);
+  const data = await getAdminUsers(params.q ?? '', filter, page);
+  const verificationRequests = filter === 'unverified';
+  return <main className="mx-auto max-w-7xl space-y-6 px-4 py-7 sm:px-6">
+    <header><p className="text-xs font-semibold uppercase tracking-wider text-primary">Admin Console</p><h1 className="mt-2 text-3xl font-bold">Manage Users</h1><p className="mt-2 text-sm text-muted-foreground">Private contact information and medical registration numbers are visible only in this admin interface.</p></header>
+    <form method="get" className="grid gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-[1fr_240px_auto]"><input name="q" defaultValue={params.q} placeholder="Search name, username or email" className="min-h-11 rounded-xl border border-input bg-background px-3 text-sm"/><select name="filter" defaultValue={filter} className="rounded-xl border border-input bg-background px-3 text-sm">{filters.map((item) => <option key={item} value={item}>{filterLabels[item]}</option>)}</select><button className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">Search</button></form>
+    <section className="space-y-3"><h2 className="text-xl font-semibold">{verificationRequests ? 'Verification requests' : 'User directory'}</h2>{data.error ? <p role="alert" className="text-sm text-destructive">{data.error}</p> : null}{data.users.length ? <div className="space-y-3">{data.users.map((user) => <article key={user.user_id} className="rounded-2xl border border-border bg-card p-4 shadow-soft"><div className="flex flex-wrap items-start gap-3"><div className="nf-image-frame flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary text-sm font-semibold text-secondary-foreground">{getAvatarImageUrl(user.avatar_path) ? <img src={getAvatarImageUrl(user.avatar_path)!} alt="" className="h-full w-full object-cover"/> : user.full_name.split(/\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase()}</div><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><h3 className="font-semibold">{user.full_name}</h3>{user.is_admin ? <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">Admin</span> : null}{user.suspended ? <span className="rounded-full bg-destructive/10 px-2 py-0.5 text-[10px] font-semibold text-destructive">Suspended</span> : null}</div><p className="mt-1 text-xs text-muted-foreground">@{user.username} · {user.role} · {user.designation}</p><p className="mt-1 break-all text-sm">{user.email ?? 'No email available'}</p><div className="mt-3 grid gap-2 text-xs text-muted-foreground sm:grid-cols-2 xl:grid-cols-4"><p><strong className="text-foreground">Phone:</strong> {user.phone || '—'}</p><p><strong className="text-foreground">Registration no.:</strong> {user.registration_number || '—'}</p><p><strong className="text-foreground">Hospital:</strong> {user.hospital}</p><p><strong className="text-foreground">Location:</strong> {user.city}, {user.state}</p></div><p className="mt-2 text-xs text-muted-foreground">Joined {new Date(user.created_at).toLocaleDateString()} · {user.verification_status}</p></div></div>
+        <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-3">
+          {user.verification_status !== 'verified_doctor' ? <AdminActionButton kind="user" fields={{ id: user.user_id, action: 'verify_doctor' }} label="Verify as Doctor"/> : null}
+          {user.verification_status !== 'verified_nurse' ? <AdminActionButton kind="user" fields={{ id: user.user_id, action: 'verify_nurse' }} label="Verify as Nurse"/> : null}
+          {user.verification_status !== 'unverified' ? <AdminActionButton kind="user" fields={{ id: user.user_id, action: 'remove_verification' }} label="Remove verification"/> : null}
+          {user.suspended ? <AdminActionButton kind="user" fields={{ id: user.user_id, action: 'reactivate' }} label="Reactivate"/> : <AdminActionButton kind="user" fields={{ id: user.user_id, action: 'suspend' }} label="Suspend" destructive confirmation={`Suspend ${user.full_name}? They will no longer be able to post, comment or report.`}/>}
+          {user.is_admin ? <AdminActionButton kind="user" fields={{ id: user.user_id, action: 'remove_admin' }} label="Remove admin" destructive confirmation={`Remove administrator access from ${user.full_name}?`}/> : <AdminActionButton kind="user" fields={{ id: user.user_id, action: 'make_admin' }} label="Make admin" confirmation={`Grant administrator access to ${user.full_name}?`}/>}
+          {user.avatar_path ? <AdminActionButton kind="user" fields={{ id: user.user_id, action: 'remove_photo' }} label="Remove photo" destructive confirmation={`Remove ${user.full_name}'s profile photo?`}/> : null}
+        </div>
+      </article>)}</div> : <p className="rounded-2xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">{verificationRequests ? 'No verification requests.' : 'No data yet'}</p>}</section>
+    <p className="text-xs text-muted-foreground">The user directory RPC returns email, phone and registration number only after checking the active admin role in PostgreSQL. Private fields are not granted to normal browser sessions.</p>
+  </main>;
+}

@@ -1,0 +1,31 @@
+node_modules
+.next
+out
+build
+dist
+coverage
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+.ipynb_checkpoints/
+.gitignore.Neuroforge.txt
